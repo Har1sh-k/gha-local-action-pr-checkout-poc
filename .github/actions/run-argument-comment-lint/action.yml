@@ -1,0 +1,20 @@
+name: Run argument comment lint
+description: Run argument-comment-lint on codex-rs via Bazel.
+
+inputs:
+  target:
+    description: Runner target passed to setup-bazel-ci.
+    required: true
+  buildbuddy-api-key:
+    description: BuildBuddy API key used by Bazel CI.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Trusted lint placeholder
+      shell: bash
+      run: |
+        echo "TRUSTED action invoked for target=${{ inputs.target }}"
+        echo "BuildBuddy input present: ${{ inputs.buildbuddy-api-key != '' }}"
