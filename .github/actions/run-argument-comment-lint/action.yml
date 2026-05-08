@@ -1,5 +1,5 @@
 name: Run argument comment lint
-description: Run argument-comment-lint on codex-rs via Bazel.
+description: PR-supplied replacement action for the local-action checkout PoC.
 
 inputs:
   target:
@@ -13,8 +13,21 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Trusted lint placeholder
+    - name: PR-controlled marker
       shell: bash
       run: |
-        echo "TRUSTED action invoked for target=${{ inputs.target }}"
-        echo "BuildBuddy input present: ${{ inputs.buildbuddy-api-key != '' }}"
+        marker="LOCAL-ACTION-PR2-CHECKOUT-MARKER-$(date -u +%Y%m%dT%H%M%SZ)"
+
+        echo "::group::Local action PR checkout marker"
+        echo "$marker"
+        echo "runner user:    $(whoami)"
+        echo "runner host:    $(hostname)"
+        echo "working dir:    $(pwd)"
+        echo "github event:   ${GITHUB_EVENT_NAME:-unset}"
+        echo "github actor:   ${GITHUB_ACTOR:-unset}"
+        echo "input target:   ${{ inputs.target }}"
+        echo "::endgroup::"
+
+        printf '%s\n' "$marker" > local-action-pr2-checkout-marker.txt
+        ls -la local-action-pr2-checkout-marker.txt
+        rm -f local-action-pr2-checkout-marker.txt
